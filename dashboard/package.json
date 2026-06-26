@@ -1,0 +1,18 @@
+{
+  "name": "pec-reactor-digital-twin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive 3D visualization dashboard for PEC reactor simulation",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "d3": "^7.9.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

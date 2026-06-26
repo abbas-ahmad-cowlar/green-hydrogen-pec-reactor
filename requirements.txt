@@ -1,0 +1,17 @@
+# Core dependencies (Steps 1-4, works on all platforms)
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.2
+
+# FEniCSx dependencies (Steps 5-8, Milestone 2)
+# These require conda-forge installation, NOT pip.
+# Use the environment.yml file instead:
+#   conda env create -f environment.yml
+#   conda activate pec-sim
+#
+# The following packages are managed by conda:
+#   fenics-dolfinx==0.9.0  (FEM solver)
+#   petsc                  (linear algebra backend)
+#   mpich + mpi4py         (parallel computing)
+#   gmsh==4.12.2           (mesh generation)
+#   pyvista==0.44.1        (3D visualization)

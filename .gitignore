@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ---------------------------------------------------------------------------
+# Virtual environments
+# ---------------------------------------------------------------------------
+.env
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Node / dashboard build (regenerated with `npm install` / `npm run build`)
+# ---------------------------------------------------------------------------
+node_modules/
+package-lock.json
+dashboard/dist/
+.vite/
+
+# Pre-computed dashboard data IS committed (it drives the static 3D demo).
+# Uncomment the next line if you prefer to regenerate it locally instead.
+# dashboard/data/
+
+# ---------------------------------------------------------------------------
+# Simulation results
+#
+# The published figures, renders, meshes and summary data under results/ are
+# kept on purpose — the README references them and they are the showcase.
+# Only the bulky, regenerable bits are ignored:
+#   - timestamped archive snapshots written before every pipeline run
+#   - run logs
+# ---------------------------------------------------------------------------
+results/archive/
+*.log
+pipeline.log
+
+# ---------------------------------------------------------------------------
+# Tooling / caches
+# ---------------------------------------------------------------------------
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# LaTeX build artifacts
+# ---------------------------------------------------------------------------
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.bbl
+*.blg

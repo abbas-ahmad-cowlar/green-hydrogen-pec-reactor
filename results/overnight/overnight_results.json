@@ -1,0 +1,110 @@
+{
+  "started": "2026-04-06 03:39:26",
+  "steps": {
+    "step1_consistency": {
+      "step": "analytical_consistency",
+      "time_s": 0.0032265186309814453,
+      "all_pass": true,
+      "checks": {
+        "J_op_leq_J_ph": true,
+        "STH_leq_100": true,
+        "eta_F_in_range": true,
+        "charge_balanced": true
+      },
+      "STH": 0.044482989378354744,
+      "J_op": 29.17251137056334,
+      "charge_imbalance": 1.2178292206907437e-16
+    },
+    "step2_sweep": {
+      "step": "voltage_sweep",
+      "time_v_s": 0.06795597076416016,
+      "time_i_s": 0.020452022552490234,
+      "max_sth_pct": 0.044482989641713364,
+      "optimal_V": 1.8897435897435897,
+      "sth_leq_100": true,
+      "n_voltage_points": 40,
+      "n_irradiance_points": 7
+    },
+    "step3_gci": {
+      "step": "mesh_convergence",
+      "levels": [
+        {
+          "name": "coarse",
+          "lc_factor": 3.0,
+          "elements": 7047,
+          "nodes": 2391,
+          "time_s": 5.357426643371582,
+          "u_max_error_pct": 8.666945553875447,
+          "delta_T_mK": 142.1235842665851,
+          "STH_pct": 0.044482989378354744,
+          "eta_F_pct": 1.2396955323981826,
+          "all_positive": true,
+          "solver_method": "MUMPS"
+        },
+        {
+          "name": "medium",
+          "lc_factor": 2.0,
+          "elements": 18486,
+          "nodes": 5469,
+          "time_s": 32.84358096122742,
+          "u_max_error_pct": 8.770509438104886,
+          "delta_T_mK": 59.21327052323022,
+          "STH_pct": 0.044482989378354744,
+          "eta_F_pct": 1.2396955323981826,
+          "all_positive": true,
+          "solver_method": "MUMPS"
+        },
+        {
+          "name": "fine",
+          "lc_factor": 1.0,
+          "elements": 122993,
+          "nodes": 30191,
+          "time_s": 79.47358465194702,
+          "u_max_error_pct": 4.875829369884362e-08,
+          "delta_T_mK": 6485.482172960417,
+          "STH_pct": 0.044482989378354744,
+          "eta_F_pct": 1.2396955323981826,
+          "all_positive": true,
+          "solver_method": "GMRES+hypre"
+        }
+      ],
+      "gci": {
+        "u_max_error_pct": {
+          "p": 6.404067750854504,
+          "f_exact": 0.10480144833963595,
+          "GCI_fine": 0.1310017494766778,
+          "GCI_coarse": 0.0015468941898786818,
+          "eps_21": 8.770509389346593,
+          "eps_32": -0.1035638842294393
+        },
+        "delta_T_mK": {
+          "p": 6.27628596141391,
+          "f_exact": 6401.488187211309,
+          "GCI_fine": 104.99248218638508,
+          "GCI_coarse": 1.354590007191482,
+          "eps_21": -6426.268902437187,
+          "eps_32": 82.91031374335489
+        }
+      }
+    },
+    "step4_fine": {
+      "step": "fine_mesh_optimal",
+      "time_s": 74.35842442512512,
+      "elements": 122993,
+      "nodes": 30191,
+      "u_max_error_pct": 4.875829369884362e-08,
+      "delta_T_mK": 6485.482172960417,
+      "STH_pct": 0.044482989378354744,
+      "eta_F_pct": 1.2396955323981826,
+      "solver_method": "GMRES+hypre",
+      "all_positive": true
+    }
+  },
+  "preflight": {
+    "dolfinx": "0.10.0.post2",
+    "gmsh": true,
+    "mpi4py": true,
+    "all_modules": true
+  },
+  "completed": "2026-04-06 03:42:43"
+}

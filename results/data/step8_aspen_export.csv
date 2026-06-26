@@ -1,0 +1,14 @@
+Parameter,Value,Unit,Source
+STH_efficiency,0.000374,fraction,Step 4+8 baseline
+J_operating,24.5363,A/m2,Step 4 operating point
+eta_F_OER,0.012397,fraction,Step 3 Faradaic efficiency
+T_operating,298.15,K,Kenya baseline
+P_solar,1000,W/m2,AM1.5G standard
+P_solar_kenya,850,W/m2,Kenya average
+rho_seawater,1025.0,kg/m3,config
+c_p_seawater,3993.0,J/(kg.K),config
+mu_seawater,0.00108,Pa.s,config
+conductivity,5.0,S/m,config
+channel_length,0.01,m,config
+channel_height,0.001,m,config
+electrode_area,0.0001,m2,config

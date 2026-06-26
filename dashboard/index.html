@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PEC Reactor — Digital Twin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-left">
+      <h1>🔬 PEC Reactor <span class="accent">Digital Twin</span></h1>
+      <p class="subtitle">In₀.₂Ga₀.₈N / Seawater &nbsp;|&nbsp; FEniCSx P2/P1</p>
+    </div>
+    <div class="header-right">
+      <button id="btn-screenshot" title="Screenshot (S)">📷</button>
+      <button id="btn-fullscreen" title="Fullscreen (F)">⛶</button>
+    </div>
+  </header>
+
+  <!-- Main layout -->
+  <main id="app-main">
+    <!-- Left: Controls -->
+    <aside id="panel-controls" class="panel">
+      <h2 class="panel-title">Controls</h2>
+
+      <div class="control-group">
+        <label>Applied Voltage</label>
+        <div class="slider-row">
+          <input type="range" id="slider-voltage" min="0.8" max="2.5" step="0.01" value="1.80">
+          <span class="slider-value" id="val-voltage">1.80 V</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Flow Rate</label>
+        <div class="slider-row">
+          <input type="range" id="slider-flowrate" min="0.1" max="10" step="0.1" value="1.0">
+          <span class="slider-value" id="val-flowrate">1.0 mL/s</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Solar Irradiance</label>
+        <div class="slider-row">
+          <input type="range" id="slider-irradiance" min="1" max="100" step="1" value="1">
+          <span class="slider-value" id="val-irradiance">1 sun</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Channel Height</label>
+        <div class="slider-row">
+          <input type="range" id="slider-height" min="0.5" max="5" step="0.1" value="1.0">
+          <span class="slider-value" id="val-height">1.0 mm</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Temperature</label>
+        <div class="slider-row">
+          <input type="range" id="slider-temp" min="15" max="60" step="1" value="25">
+          <span class="slider-value" id="val-temp">25 °C</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Indium Fraction (x)</label>
+        <div class="slider-row">
+          <input type="range" id="slider-indium" min="0.05" max="0.40" step="0.01" value="0.20">
+          <span class="slider-value" id="val-indium">0.20</span>
+        </div>
+      </div>
+
+      <div class="control-divider"></div>
+
+      <h2 class="panel-title">View</h2>
+      <div class="view-buttons">
+        <button class="view-btn active" data-view="full">Full</button>
+        <button class="view-btn" data-view="yclip">Y-Cut</button>
+        <button class="view-btn" data-view="zclip">Z-Cut</button>
+      </div>
+
+      <div class="layer-toggles">
+        <label class="toggle"><input type="checkbox" id="toggle-particles" checked> Particles</label>
+        <label class="toggle"><input type="checkbox" id="toggle-wireframe"> Wireframe</label>
+        <label class="toggle"><input type="checkbox" id="toggle-axes" checked> Axes</label>
+      </div>
+
+      <div class="control-group compact">
+        <label>Particle Count</label>
+        <div class="slider-row">
+          <input type="range" id="slider-particle-count" min="500" max="8000" step="500" value="4000">
+          <span class="slider-value" id="val-particle-count">4000</span>
+        </div>
+      </div>
+
+      <div class="control-group compact">
+        <label>Particle Speed</label>
+        <div class="slider-row">
+          <input type="range" id="slider-particle-speed" min="0.5" max="10" step="0.5" value="3.0">
+          <span class="slider-value" id="val-particle-speed">3.0×</span>
+        </div>
+      </div>
+
+      <div class="control-group compact">
+        <label>Slab Opacity</label>
+        <div class="slider-row">
+          <input type="range" id="slider-opacity" min="0" max="100" step="5" value="85">
+          <span class="slider-value" id="val-opacity">85%</span>
+        </div>
+      </div>
+
+      <div class="control-divider"></div>
+
+      <h2 class="panel-title">Presets</h2>
+      <div class="preset-buttons">
+        <button class="preset-btn" data-preset="optimal">⚡ Optimal</button>
+        <button class="preset-btn" data-preset="kenya">🌍 Kenya Noon</button>
+        <button class="preset-btn" data-preset="lowlight">🌙 Low Light</button>
+      </div>
+    </aside>
+
+    <!-- Center: 3D Viewport -->
+    <section id="viewport-container">
+      <canvas id="viewport-canvas"></canvas>
+      <div id="viewport-overlay">
+        <span class="hint">🖱️ Drag to rotate · Scroll to zoom · Shift+drag to pan</span>
+      </div>
+      <div id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading reactor model...</p>
+      </div>
+    </section>
+
+    <!-- Right: Metrics -->
+    <aside id="panel-metrics" class="panel">
+      <h2 class="panel-title">Performance</h2>
+
+      <div class="metric-card" id="metric-sth">
+        <div class="metric-label">STH Efficiency</div>
+        <div class="metric-value"><span id="gauge-sth">0.037</span><span class="metric-unit">%</span></div>
+        <div class="metric-bar"><div class="metric-bar-fill" id="bar-sth"></div></div>
+      </div>
+
+      <div class="metric-card" id="metric-eta">
+        <div class="metric-label">Faradaic Efficiency η<sub>F</sub></div>
+        <div class="metric-value"><span id="gauge-eta">1.24</span><span class="metric-unit">%</span></div>
+        <div class="metric-bar"><div class="metric-bar-fill" id="bar-eta"></div></div>
+      </div>
+
+      <div class="metric-card" id="metric-jop">
+        <div class="metric-label">Operating Current J<sub>op</sub></div>
+        <div class="metric-value"><span id="gauge-jop">4.82</span><span class="metric-unit">mA/cm²</span></div>
+        <div class="metric-bar"><div class="metric-bar-fill" id="bar-jop"></div></div>
+      </div>
+
+      <div class="control-divider"></div>
+
+      <div class="metric-readout">
+        <div class="readout-row"><span class="readout-label">Reynolds</span><span class="readout-value" id="readout-re">189.8</span></div>
+        <div class="readout-row"><span class="readout-label">u<sub>max</sub></span><span class="readout-value" id="readout-umax">163 mm/s</span></div>
+        <div class="readout-row"><span class="readout-label">Bandgap</span><span class="readout-value" id="readout-bandgap">2.63 eV</span></div>
+        <div class="readout-row"><span class="readout-label">λ cutoff</span><span class="readout-value" id="readout-lambda">477 nm</span></div>
+        <div class="readout-row"><span class="readout-label">H₂ rate</span><span class="readout-value" id="readout-h2">0.09 mg/hr</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Bottom: J-V Curve -->
+  <footer id="jv-panel">
+    <div id="jv-chart"></div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

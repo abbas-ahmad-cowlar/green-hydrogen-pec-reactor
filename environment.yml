@@ -1,0 +1,37 @@
+# PEC Reactor Simulation — Conda Environment
+# ============================================
+# This environment includes FEniCSx (DOLFINx) for 2D/3D FEM simulation.
+#
+# Setup:
+#   1. Install miniforge: https://github.com/conda-forge/miniforge
+#   2. Create environment:  conda env create -f environment.yml
+#   3. Activate:            conda activate pec-sim
+#   4. Run:                 python milestone1/step5_fluid_flow_2d.py
+#
+name: pec-sim
+channels:
+  - conda-forge
+dependencies:
+  # Core scientific computing (pinned for reproducibility — WP5)
+  - python>=3.10,<3.13
+  - numpy==1.26.4
+  - scipy==1.13.1
+  - matplotlib==3.9.2
+
+  # FEniCSx FEM framework (Steps 5-8, Milestone 2)
+  # Pinned to 0.10.0 (2026-04-06): matches installed WSL2 version.
+  # API compatible with 0.9.0 code; key changes: bb_tree, compute_collisions_points.
+  - fenics-dolfinx==0.10.0
+
+  # Meshing (Milestone 2: 3D geometry)
+  - gmsh==4.12.2
+  - python-gmsh
+
+  # 3D Visualization
+  - pyvista==0.44.1
+  - vtk
+
+  # Utilities
+  - pip
+  - pip:
+    - tqdm

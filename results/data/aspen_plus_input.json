@@ -1,0 +1,20 @@
+{
+  "H2_production_rate_mol_s": 1.874120719714353e-10,
+  "O2_production_rate_mol_s": 9.370603598571765e-11,
+  "Cl2_production_rate_mol_s": 1.493017664829183e-08,
+  "operating_voltage_V": 1.8,
+  "operating_current_density_A_m2": 29.17251137056334,
+  "electrode_area_m2": 0.0001,
+  "STH_efficiency_pct": 0.053567992531595346,
+  "faradaic_efficiency_pct": 1.2396955323981826,
+  "temperature_rise_K": 0.046,
+  "solar_irradiance_W_m2": 1000.0,
+  "electrolyte_flow_rate_m3_s": 1.0000000000000002e-08,
+  "plant_cells_1000kg": 168473899783,
+  "plant_modules_1000kg": 1684738998,
+  "plant_electrode_area_m2_1000kg": 16847389.9783,
+  "kenya_cells_5000kg": 1136040191634,
+  "kenya_annual_H2_tonnes": 1823.617021278071,
+  "kenya_LCOH_usd_per_kg": 996.7357649143355,
+  "kenya_seawater_m3_day": 90.0
+}
